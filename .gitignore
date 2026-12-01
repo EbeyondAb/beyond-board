@@ -424,3 +424,19 @@ FodyWeavers.xsd
 
 # Official VS Code C# Dev Kit Extension exclusion
 #*.lscache
+
+# JetBrains Rider
+.idea/
+*.sln.iml
+
+# macOS
+.DS_Store
+
+# React/Vite (web)
+node_modules/
+dist/
+
+# Miljövariabler och hemligheter – checkas aldrig in
+.env
+.env.*
+!.env.example

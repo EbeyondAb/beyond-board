@@ -74,6 +74,9 @@ var app = builder.Build();
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
+
+    // Lägg in användarna lokalt om de inte redan finns
+    await DataSeeder.SeedUsersAsync(app.Services, app.Configuration);
 }
 
 app.UseHttpsRedirection();

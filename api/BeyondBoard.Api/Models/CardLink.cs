@@ -16,7 +16,7 @@ public class CardLink
     
     public CardLinkType LinkType { get; set; }
     
-    public int CreatedbyId { get; set; }
+    public int CreatedById { get; set; }
     public AppUser CreatedBy { get; set; } = null!;
     public DateTime CreatedAt { get; set; }
     

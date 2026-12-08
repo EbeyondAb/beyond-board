@@ -10,7 +10,7 @@ public class Card
     
     //Enda obligatoriska fältet när man skapar ett kort.
     public string Title { get; set; } = string.Empty;
-    public string Description { get; set; }
+    public string? Description { get; set; }
     
     //Högst en katergori, får dock saknas.
     public int? CategoryId { get; set; }

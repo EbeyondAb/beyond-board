@@ -440,3 +440,6 @@ dist/
 .env
 .env.*
 !.env.example
+
+# Riders privata värden för .http-filer (lösenord) – checkas aldrig in
+http-client.private.env.json

@@ -29,7 +29,12 @@ public class Document
 
     // Tomt = aktivt dokument
     public DateTime? ArchivedAt { get; set; }
-
+    
+    
+    //Alla sparade versioner & uppladdade bilder.
+    public List<DocumentVersion> Versions { get; set; } = [];
+    public List <DocumentImage> Images { get; set; } = [];
+    
     // Skydd mot att två personer skriver över varandra.
     // SQL Server ändrar värdet automatiskt vid varje sparning.
     [Timestamp]

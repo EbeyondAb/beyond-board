@@ -19,6 +19,6 @@ public class DocumentImage
     public bool IsDecorative { get; set; }
     
     public int UploadedById { get; set; }
-    public AppUser UploadedBy { get; set; } = null;
+    public AppUser UploadedBy { get; set; } = null!;
     public DateTime UploadedAt { get; set; }
     }

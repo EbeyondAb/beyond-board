@@ -13,7 +13,10 @@ var builder = WebApplication.CreateBuilder(args);
 // --- Databasen ---
 // Anslutningssträngen kommer lokalt från user-secrets, i Azure från App Service
 builder.Services.AddDbContext<AppDbContext>(options =>
-    options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+    options.UseSqlServer(
+        builder.Configuration.GetConnectionString("DefaultConnection"),
+        // Försök igen vid tillfälliga fel, t.ex. när Azure-databasen vaknar ur paus
+        sql => sql.EnableRetryOnFailure()));
 
 // --- Identity: användare, hashade lösenord och kontolåsning ---
 builder.Services.AddIdentityCore<AppUser>(options =>
@@ -74,15 +77,22 @@ var app = builder.Build();
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
-
-    // Lägg in användarna lokalt om de inte redan finns
-    await DataSeeder.SeedUsersAsync(app.Services, app.Configuration);
+    
 }
+// Lägger in användare från Seed:Users om de finns i konfigurationen
+// (user-secrets lokalt, appinställningar i Azure). Befintliga användare hoppas över.
+await DataSeeder.SeedUsersAsync(app.Services, app.Configuration);
 
 app.UseHttpsRedirection();
+
+//Visa React-appens byggda filer (index.html, JS, CSS) från wwwroot
+app.UseDefaultFiles();
+app.UseStaticFiles();
+
 app.UseCors("Frontend");
 app.UseAuthentication();   // vem är du? (läser token)
 app.UseAuthorization();    // får du göra det här? ([Authorize])
 app.MapControllers();
-
+//Adresser som inte är API eller en flik skickas till React (tex, /tavla /dokument/3)
+app.MapFallbackToFile("index.html");
 app.Run();

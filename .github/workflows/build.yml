@@ -1,0 +1,23 @@
+name: Bygg (kontroll av pull request)
+
+on:
+  pull_request:
+    branches: [main]   # körs på varje PR mot main
+
+permissions:
+  contents: read       # behöver bara läsa koden
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Hämta koden
+        uses: actions/checkout@v4
+
+      - name: Installera .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Bygg API:et
+        run: dotnet build api/BeyondBoard.slnx -c Release

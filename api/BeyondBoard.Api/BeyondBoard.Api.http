@@ -1,6 +1,22 @@
-@BeyondBoard.Api_HostAddress = http://localhost:5165
+### Logga in – sätter cookien bb_auth
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
 
-GET {{BeyondBoard.Api_HostAddress}}/weatherforecast/
-Accept: application/json
+{
+  "email": "{{email}}",
+  "password": "{{password}}"
+}
 
-###
+> {%
+    // Spara bara "bb_auth=…" ur Set-Cookie så att nästa anrop kan skicka den
+    const cookie = response.headers.valueOf("set-cookie");
+    client.global.set("authCookie", cookie ? cookie.split(";")[0] : "");
+%}
+
+### Vem är inloggad? (kräver login först)
+GET {{baseUrl}}/api/auth/me
+Cookie: {{authCookie}}
+
+### Logga ut – tar bort cookien
+POST {{baseUrl}}/api/auth/logout
+Cookie: {{authCookie}}

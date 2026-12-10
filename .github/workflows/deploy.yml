@@ -1,0 +1,42 @@
+name: Deploy till Azure
+
+on:
+  push:
+    branches: [main]   # körs när något slås ihop till main
+  workflow_dispatch:   # kan också startas manuellt från fliken Actions
+
+# Minsta möjliga behörighet: läsa koden och begära en OIDC-token
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Hämta koden
+        uses: actions/checkout@v4
+
+      - name: Installera .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      # Här lägger vi senare till ett steg som bygger React-appen
+      # och kopierar den till wwwroot.
+
+      - name: Bygg och paketera API:et
+        run: dotnet publish api/BeyondBoard.Api -c Release -o publish
+
+      - name: Logga in i Azure (OIDC, inga lösenord)
+        uses: azure/login@v2
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Deploya till Azure App Service
+        uses: azure/webapps-deploy@v3
+        with:
+          app-name: beyondboard
+          package: publish
